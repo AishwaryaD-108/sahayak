@@ -128,3 +128,18 @@ def test_language_note_in_prompt():
     en = build_config("en-IN").system_instruction.parts[0].text
     hi = build_config("hi-IN").system_instruction.parts[0].text
     assert "Indian English" in en and "Indian English" not in hi
+
+
+def test_tamil_language_note_and_no_marathi():
+    from sahayak.live import LANGUAGES, build_config
+    ta = build_config("ta-IN").system_instruction.parts[0].text
+    assert "Tamil" in ta and "spoken Tamil" in ta
+    assert "mr-IN" not in LANGUAGES and "Marathi" not in ta
+
+
+def test_safety_warnings_follow_the_user_language():
+    from sahayak import tools
+    for kind in ("scam", "secret", "id_number"):
+        assert tools.warning(kind, "hi-IN") != tools.warning(kind, "ta-IN")
+        assert any("஀" <= ch <= "௿" for ch in tools.warning(kind, "ta-IN"))  # Tamil script
+        assert tools.warning(kind, "xx-XX") == tools.warning(kind, "hi-IN")

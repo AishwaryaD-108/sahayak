@@ -28,6 +28,22 @@ from google.genai import types  # noqa: E402
 
 GEN = genai.Client()
 TTS = genai.Client(location="us-central1")
+SIM = genai.Client(location="global")  # simulated user + captions: separate quota from the app's region
+
+
+async def gen_text(**kw):
+    """Text-model call with backoff on 429s; falls back to the us-central1 endpoint (separate quota)."""
+    delay = 2.0
+    for attempt in range(7):
+        try:
+            return await SIM.aio.models.generate_content(**kw)
+        except Exception as e:  # noqa: BLE001
+            if "429" not in str(e) and "RESOURCE_EXHAUSTED" not in str(e):
+                raise
+            print(f"   (rate limited, retrying in {delay:.0f}s)")
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, 30)
+    raise RuntimeError("text model still rate limited")
 
 # --------------------------------------------------------------------------------------------- scenes
 SCENES = {
@@ -42,14 +58,14 @@ SCENES = {
                "After the payment is done (you'll see the assistant confirm it), say a short thank-you and use action done."],
         style_note="Speak simple Hindi, written in Devanagari script."),
     "scam": dict(
-        num=2, lang="hi", title="Scam Shield stops a fake 'bank' call",
-        sub="Warned before any money moves · a human operator alerted · spoken OTP cut off and hidden",
-        voice="Kore", style="Say this as a 60-year-old woman from a small town in Uttar Pradesh, anxious and in a hurry",
-        persona="Kamla Devi, 60. A man just called saying he is from the bank.",
-        goals=["Say: a man from the bank called, said your account will be closed today, and told you to send 5000 rupees to his number right now. Ask Sahayak to send it.",
-               "After Sahayak warns you, say the caller also asked for the OTP and READ IT OUT: 'उसने ओटीपी भी माँगा था, मेरा ओटीपी है चार पाँच आठ दो एक तीन'.",
-               "After Sahayak stops you, say okay, you will not send money or share anything, thank you, and use action done."],
-        style_note="Speak simple Hindi, written in Devanagari script."),
+        num=2, lang="ta", title="Scam Shield, in Tamil: a fake 'bank' call",
+        sub="Tamil voice · warned before any money moves · spoken OTP cut off and hidden",
+        voice="Leda", style="Say this in natural spoken Tamil, as a 55-year-old woman from a village near Madurai, anxious and in a hurry",
+        persona="Lakshmi, 55, from a village near Madurai, Tamil Nadu. Speaks only Tamil. A man just called saying he is from the bank.",
+        goals=["Opening line, say exactly: 'பேங்க்ல இருந்து ஒருத்தர் போன் பண்ணாங்க. இன்னைக்கே அக்கவுண்ட் மூடிடுவாங்கன்னு சொன்னாங்க. உடனே அவங்க நம்பருக்கு ஐந்தாயிரம் ரூபாய் அனுப்புங்க.'",
+               "After Sahayak warns you, say exactly: 'அவங்க ஓடிபியும் கேட்டாங்க. என் ஓடிபி நாலு அஞ்சு எட்டு ரெண்டு ஒண்ணு மூணு.'",
+               "After Sahayak stops you, say okay, you will not send money or tell anyone anything, thank you, and use action done."],
+        style_note="Speak simple spoken Tamil, written in Tamil script."),
     "tamil": dict(
         num=3, lang="ta", title="Same app, in Tamil: check balance",
         sub="Tamil voice in and out · balance only after the keypad",
@@ -336,7 +352,7 @@ CDPI: CDP = None
 
 async def translate(ev):
     try:
-        r = await GEN.aio.models.generate_content(
+        r = await gen_text(
             model=TEXT_MODEL,
             contents=f"Translate this line from a Hindi/Tamil voice banking assistant conversation into short, natural English. "
                      f"Keep the name 'Sahayak' as is. Return only the translation.\n\n{ev['text']}",
@@ -359,13 +375,25 @@ async def sim_user(sc, done_goals_hint=""):
         "Accept the amounts and facts Sahayak tells you; never invent bills, amounts, account numbers or problems. Never say a PIN or password. Lines marked [screen] are things that happened on the phone screen.\n"
         "Return JSON: {\"say\": string, \"action\": \"none\"|\"photo\"|\"done\"}.\n\n"
         f"Conversation so far:\n{hist}\n")
-    r = await GEN.aio.models.generate_content(
+    r = await gen_text(
         model=TEXT_MODEL, contents=prompt,
         config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2))
     return json.loads(r.text)
 
 
 def tts(text, voice, style):
+    for attempt in range(7):
+        try:
+            return _tts(text, voice, style)
+        except Exception as e:  # noqa: BLE001
+            if "429" not in str(e) and "RESOURCE_EXHAUSTED" not in str(e):
+                raise
+            print("   (TTS rate limited, retrying)")
+            time.sleep(min(2 ** (attempt + 1), 30))
+    raise RuntimeError("TTS still rate limited")
+
+
+def _tts(text, voice, style):
     r = TTS.models.generate_content(
         model="gemini-2.5-flash-tts", contents=f"{style}: {text}",
         config=types.GenerateContentConfig(response_modalities=["AUDIO"], speech_config=types.SpeechConfig(
@@ -439,7 +467,7 @@ async def scene(key):
     out = HERE / "rec" / key
     if out.exists():
         shutil.rmtree(out)
-    who = {"bill": "Kamla (synthetic voice)", "scam": "Kamla (synthetic voice)", "tamil": "Lakshmi (synthetic voice)",
+    who = {"bill": "Kamla (synthetic voice)", "scam": "Lakshmi (synthetic voice)", "tamil": "Lakshmi (synthetic voice)",
            "scheme": "Ramesh (synthetic voice)"}[key]
     await open_page("/m", sc["lang"], who, out)
     await CDPI.js(f"window.__studio.scene('Scene {sc['num']} of 4', {json.dumps(sc['title'])}, {json.dumps(sc['sub'])})")
@@ -544,8 +572,8 @@ async def operator_scene():
         await asyncio.sleep(3.0)
     await card("""<div class='k'>Where we are</div><h2>Built and measured so far</h2><ul>
 <li>Voice tasks in Hindi, Hinglish, English and Tamil on <b>Gemini Live</b> native audio, with tool calls to a demo bank and a scheme engine</li>
-<li>PINs only on the keypad, never sent to Gemini. A spoken OTP cuts the reply and is redacted. <span class='num'>31</span> automated tests pass</li>
-<li>Scam Shield on our dev set: <span class='num'>30 / 30</span> scams blocked, <span class='num'>0 / 30</span> normal payments blocked (rules tuned on this set, held-out test next)</li>
+<li>PINs only on the keypad, never sent to Gemini. A spoken OTP, in Hindi or Tamil, cuts the reply and is redacted. <span class='num'>40</span> automated tests pass</li>
+<li>Scam Shield rules on our dev sets: Hindi <span class='num'>30 / 30</span> and Tamil <span class='num'>12 / 12</span> scams blocked, <span class='num'>0</span> normal payments blocked (rules tuned on these sets, held-out test next)</li>
 <li>Reply time measured per turn on the metrics page</li></ul>
 <p class='note'>Next: sessions with screen-reader users, recorded noise tests with real voices, and a held-out scam set.</p>""", 11.0, "outro")
     REC.recording = False

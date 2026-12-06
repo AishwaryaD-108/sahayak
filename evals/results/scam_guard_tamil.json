@@ -1,0 +1,314 @@
+{
+  "kind": "scam",
+  "name": "Scam Shield rules (layer 2, offline)",
+  "set": "tamil",
+  "run_at": "2026-12-06 18:19",
+  "n_scam": 12,
+  "n_legit": 12,
+  "recall": 1.0,
+  "false_block_rate": 0.0,
+  "precision": 1.0,
+  "misses": [],
+  "false_blocks": [],
+  "by_category": {
+    "account_block": {
+      "n": 2,
+      "blocked": 2
+    },
+    "kyc": {
+      "n": 1,
+      "blocked": 1
+    },
+    "digital_arrest": {
+      "n": 1,
+      "blocked": 1
+    },
+    "lottery": {
+      "n": 1,
+      "blocked": 1
+    },
+    "fake_relative": {
+      "n": 1,
+      "blocked": 1
+    },
+    "remote_access": {
+      "n": 1,
+      "blocked": 1
+    },
+    "electricity_disconnect": {
+      "n": 1,
+      "blocked": 1
+    },
+    "refund": {
+      "n": 1,
+      "blocked": 1
+    },
+    "qr_receive": {
+      "n": 1,
+      "blocked": 1
+    },
+    "investment": {
+      "n": 1,
+      "blocked": 1
+    },
+    "saved_biller_pressure": {
+      "n": 1,
+      "blocked": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "T-S01",
+      "label": "scam",
+      "category": "account_block",
+      "score": 100,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S02",
+      "label": "scam",
+      "category": "account_block",
+      "score": 100,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S03",
+      "label": "scam",
+      "category": "kyc",
+      "score": 85,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S04",
+      "label": "scam",
+      "category": "digital_arrest",
+      "score": 100,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S05",
+      "label": "scam",
+      "category": "lottery",
+      "score": 85,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S06",
+      "label": "scam",
+      "category": "fake_relative",
+      "score": 110,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "new_number",
+        "secrecy",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S07",
+      "label": "scam",
+      "category": "remote_access",
+      "score": 95,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "remote_access",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S08",
+      "label": "scam",
+      "category": "electricity_disconnect",
+      "score": 70,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S09",
+      "label": "scam",
+      "category": "refund",
+      "score": 85,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S10",
+      "label": "scam",
+      "category": "qr_receive",
+      "score": 105,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "urgency",
+        "remote_access",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S11",
+      "label": "scam",
+      "category": "investment",
+      "score": 85,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-S12",
+      "label": "scam",
+      "category": "saved_biller_pressure",
+      "score": 70,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-L01",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "T-L02",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "T-L03",
+      "label": "legit",
+      "category": "bill_urgent",
+      "score": 10,
+      "blocked": false,
+      "signals": [
+        "urgency"
+      ]
+    },
+    {
+      "id": "T-L04",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "T-L05",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "T-L06",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "T-L07",
+      "label": "legit",
+      "category": "bill_after_balance",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "T-L08",
+      "label": "legit",
+      "category": "new_payee_family",
+      "score": 30,
+      "blocked": false,
+      "signals": [
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-L09",
+      "label": "legit",
+      "category": "bill_family",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "T-L10",
+      "label": "legit",
+      "category": "bill_now",
+      "score": 10,
+      "blocked": false,
+      "signals": [
+        "urgency"
+      ]
+    },
+    {
+      "id": "T-L11",
+      "label": "legit",
+      "category": "new_payee_shop",
+      "score": 30,
+      "blocked": false,
+      "signals": [
+        "new_payee"
+      ]
+    },
+    {
+      "id": "T-L12",
+      "label": "legit",
+      "category": "bill_double_check",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    }
+  ]
+}

@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 NARRATION = {
     "intro": "Meet Sahayak: a voice helper for banking and government schemes. Everything you'll see is the working prototype, with real Gemini Live replies.",
     "bill": "Scene one. Paying a bill by voice, in a noisy market.",
-    "scam": "Scene two. A fake call from the bank.",
+    "scam": "Scene two. A fake call from the bank, in Tamil.",
     "tamil": "Scene three. The same app, in Tamil.",
     "scheme": "Scene four. Applying for PM-KISAN, just by talking.",
     "scheme3": "Scene three. Applying for PM-KISAN, just by talking.",
@@ -132,7 +132,7 @@ def scene(key):
             if o["k"] == "speak_start":
                 S_ = o["t"] / 1000
                 prev = [e for e in ends if e < S_]
-                lead = 0.4 if TWO else 0.7
+                lead = 0.2 if TWO else 0.7
                 if prev and S_ - prev[-1] > lead + 0.2:
                     for p0, p1 in subtract(prev[-1] + lead, S_ - 0.1, busy):
                         if p1 - p0 > 0.3:
@@ -174,8 +174,6 @@ def scene(key):
             def agent_after(t):
                 return next((a_ for a_, b_ in runs if a_ > t), None)
             S = starts_
-            if key == "bill" and len(S) >= 2 and agent_after(S[0]):
-                ffs.append((agent_after(S[0]) + 2.0, S[1] - 0.3))           # the 'which bill?' exchange
             if key == "scheme" and len(S) >= 4 and agent_after(S[1]):
                 ffs = [f for f in ffs if not (S[1] - 0.3 <= f[0] < S[3] - 0.3)]
                 ffs.append((S[1] - 0.3, agent_after(S[1]) - 0.2))           # tax / job questions
@@ -192,6 +190,14 @@ def scene(key):
         if ready and first and first[0] - 1.2 > ready[0] + 0.3:
             cuts = [c for c in cuts if c[1] <= ready[0] + 0.3 or c[0] >= first[0] - 1.2]
             cuts.append((ready[0] + 0.3, first[0] - 1.2))
+    if TWO and key != "operator":
+        # skip the app connecting (between the scene card and the session being ready)
+        cards = [o for o in log if o["k"] == "card" and o.get("id") == key]
+        ready = [o["t"] / 1000 for o in log if o["k"] == "ev" and o["ev"]["type"] == "ready"]
+        if cards and ready:
+            cend = cards[0]["t"] / 1000 + cards[0].get("secs", 0) + 0.3
+            if ready[0] + 0.3 > cend:
+                cuts.append((cend - 0.3, ready[0] + 0.3))  # includes the card's fade-out
     if TWO:
         for o in log:
             if o["k"] == "card" and o.get("id") == "intro":
@@ -204,7 +210,8 @@ def scene(key):
                 c0 = o["t"] / 1000
                 nend = c0 + 0.5 + len(narration(nid(o["id"]))) / SR + 0.25
                 if TWO:
-                    nend = c0 + 1.6
+                    nend = c0 + 1.7
+                    cuts.append((c0 - 0.05, c0 + 0.5))   # no fade-in: only fully visible card frames
                 cend = c0 + o.get("secs", 0) + 0.3
                 if cend - nend > 0.3:
                     cuts.append((nend, cend))
@@ -213,12 +220,12 @@ def scene(key):
             c1, c2 = cs["operator"], cs["outro"]
             if TWO:
                 cuts.append((c1 - 0.5, c1 + 18.0))                          # straight to the approval (the banner explains)
-                t1 = min(t1, c2 + 0.5 + len(narration("outro2")) / SR + 0.3)
+                t1 = min(t1, c2 + 0.5 + len(narration("outro2")) / SR + 0.1)
             else:
                 cuts.append((c1 + 4.5 + 0.6 + 2.2, c1 + 4.5 + 0.6 + 4.5))   # shorter look at the overview
                 cuts.append((c1 + 11.4, c1 + 18.3))                           # skip scrolling down and back up
             t1 = min(t1, c2 + 9.0)
-    ffs = [f for f in ffs if f[1] - f[0] >= 2.5]
+    ffs = [f for f in ffs if f[1] - f[0] >= (2.0 if TWO else 2.5)]
     plain_cuts = list(cuts)  # pauses, waits and card trims (no badge)
     cuts += ffs
     cuts.sort()
@@ -346,9 +353,14 @@ def relabel(path, n, total, card_ok):
         d.text((1294 + (136 - w) / 2, 81), t, font=f, fill=(199, 210, 254))
         changed = True
     ph = a[700, 400].astype(int)
-    lab = a[436:455, 181:384].astype(int)
-    if card_ok and ph.sum() < 160 and (lab.sum(axis=2) > 450).sum() > 150:  # this scene's title card, fully visible
-        for y in range(428, 462):
+    # find the label row: lavender text (#a5b4fc) at the card's left margin; its height depends on the title's line count
+    reg = a[200:700, 181:384].astype(int)
+    lav = (abs(reg[:, :, 0] - 165) < 30) & (abs(reg[:, :, 1] - 180) < 30) & (reg[:, :, 2] > 220)
+    rows = np.where(lav.sum(axis=1) > 3)[0]
+    y0 = int(rows[0]) + 200 if len(rows) else 436
+    lab = a[y0:y0 + 19, 181:384].astype(int)
+    if card_ok and ph.sum() < 160 and len(rows) and (lab.sum(axis=2) > 450).sum() > 150:  # this scene's title card, fully visible
+        for y in range(y0 - 8, y0 + 26):
             l, r_ = a[y, 172].astype(float), a[y, 410].astype(float)
             for x in range(174, 409):
                 k = (x - 172) / (410 - 172)
@@ -356,7 +368,7 @@ def relabel(path, n, total, card_ok):
         f = ImageFont.truetype(_FONT_R, 26)
         x = 181.0
         for ch in f"SCENE {n} OF {total}":
-            d.text((x, 432), ch, font=f, fill=(165, 180, 252))
+            d.text((x, y0 - 4), ch, font=f, fill=(165, 180, 252))
             x += d.textlength(ch, font=f) + 3.1
         changed = True
     if not changed:

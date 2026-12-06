@@ -8,8 +8,8 @@ Build with Google Gemini Hackathon · Open Innovation: Real-World Voice AI with 
 ## Links
 
 - **Try it:** https://sahayak-489509923273.asia-south1.run.app/m (allow the microphone; demo keypad PIN **1234**)
-- **Demo video (2 min):** https://storage.googleapis.com/sahayak-demo-489509923273/Sahayak_Demo_2min.mp4
-- **Full demo (6 min, adds Tamil):** https://storage.googleapis.com/sahayak-demo-489509923273/Sahayak_Demo_Full.mp4
+- **Demo video (2 min, Hindi + Tamil):** https://storage.googleapis.com/sahayak-demo-489509923273/Sahayak_Demo_2min.mp4
+- **Full demo (6 min, adds a Tamil balance check):** https://storage.googleapis.com/sahayak-demo-489509923273/Sahayak_Demo_Full.mp4
 - **Deck:** [Sahayak_Deck_Final.pdf](Sahayak_Deck_Final.pdf)
 
 The videos are recordings of the real app with real Gemini Live replies. The user's side is a synthetic voice (Gemini TTS) fed in as the microphone, driven by a scripted simulated user; see [demo_video/tools](demo_video/tools). Waits while the simulated user prepares a line are trimmed, and every fast-forward is labelled on screen.
@@ -85,7 +85,7 @@ Sahayak never needs a secret, so it never asks for one: PINs go only into the on
 
 - The frontend is dependency-free HTML/JS, not React. The agent uses the Google GenAI SDK Live API directly, not ADK.
 - Firestore is a write-through mirror, and Cloud Run runs a single instance.
-- Hindi, Hinglish, English and Tamil have been run live; Marathi screens exist but are untested.
+- Languages: Hindi, Hinglish, English and Tamil, all run live with Gemini Live. Tamil covers the full safety path: spoken-OTP detection (Tamil number words in Tamil script or romanised), Scam Shield phrases, and the fixed warnings. Tamil scam dev set: 12/12 scams blocked, 0/12 normal payments blocked (`evals/scam_tamil.jsonl`, written alongside the rules).
 - **Planned, not built:** Vertex AI Agent Engine deployment, Gemini Enterprise registration, BigQuery dashboards, sessions with screen-reader users, real-recording noise tests, a held-out scam set.
 
 ## What we learned

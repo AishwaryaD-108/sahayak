@@ -33,7 +33,7 @@ log = logging.getLogger("sahayak.live")
 ACTIVE: dict[str, "LiveBridge"] = {}
 
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
-LANGUAGES = {"hi-IN": "Hindi", "ta-IN": "Tamil", "mr-IN": "Marathi", "en-IN": "Indian English"}
+LANGUAGES = {"hi-IN": "Hindi", "ta-IN": "Tamil", "en-IN": "Indian English"}
 
 
 def language_note(lang: str) -> str:
@@ -121,7 +121,7 @@ class LiveBridge:
         self.secret_warned_this_turn = False
         self._send_lock = asyncio.Lock()
         self.ctx = tools.ToolContext(
-            session_id=session_id, store=store, notify_client=self.send_json, genai_client=client
+            session_id=session_id, store=store, notify_client=self.send_json, genai_client=client, lang=self.lang
         )
 
     # ------------------------------------------------------------- outbound
@@ -241,6 +241,7 @@ class LiveBridge:
                 await self.inject("SYSTEM EVENT: The user pressed the HELP button. Call escalate_to_human now.")
             elif action == "language" and data.get("value") in LANGUAGES:
                 name = LANGUAGES[data["value"]]
+                self.lang = self.ctx.lang = data["value"]
                 self.store.log_event(self.session_id, "language", value=data["value"])
                 await self.inject(f"SYSTEM EVENT: The user chose {name} in the app. From now on speak simple, spoken {name}.")
         elif kind == "context":
@@ -327,14 +328,16 @@ class LiveBridge:
         if s:
             s["secret_interrupts"] += 1
         self.store.log_event(self.session_id, "secret_interrupt", secret_kind=kind)
-        warning = tools.SECRET_WARNING_HI if kind == "secret" else tools.ID_NUMBER_WARNING_HI
+        warning = tools.warning("secret" if kind == "secret" else "id_number", self.ctx.lang)
         note = (
-            "SYSTEM EVENT: The user is saying a PIN/OTP aloud. Interrupt now and warn them never to say it; "
-            "you will never ask for it. Do NOT repeat any digits."
+            "SYSTEM EVENT: The user is saying a PIN/OTP aloud. Interrupt now and warn them, in their language, never to "
+            "say it; you will never ask for it. Do NOT repeat any digits."
             if kind == "secret"
-            else "SYSTEM EVENT: The user is saying a full ID/card number. Tell them only the last 4 digits are needed. Do NOT repeat the number."
+            else "SYSTEM EVENT: The user is saying a full ID/card number. Tell them, in their language, only the last 4 digits "
+                 "are needed. Do NOT repeat the number."
         )
-        asyncio.create_task(self.send_json({"type": "secret_warning", "kind": kind, "warning_hi": warning}))
+        asyncio.create_task(self.send_json({"type": "secret_warning", "kind": kind, "warning": warning,
+                                            "warning_hi": tools.warning("secret" if kind == "secret" else "id_number", "hi-IN")}))
         asyncio.create_task(self.inject(note))
 
     def _final(self, role: str, seq: int, text: str) -> None:

@@ -2,7 +2,7 @@
   "kind": "scam",
   "name": "Scam Shield rules (layer 2, offline)",
   "set": "dev",
-  "run_at": "2026-12-04 16:16",
+  "run_at": "2026-12-06 18:19",
   "n_scam": 30,
   "n_legit": 30,
   "recall": 1.0,

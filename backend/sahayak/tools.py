@@ -31,6 +31,37 @@ SECRET_WARNING_HI = (
 )
 ID_NUMBER_WARNING_HI = "पूरा नंबर मत बोलिए। हमें सिर्फ़ आख़िरी चार अंक चाहिए।"
 
+# The same fixed warnings in the other supported languages (shown on screen and given to the model to say).
+_WARNINGS = {
+    "scam": {
+        "hi-IN": SCAM_WARNING_HI,
+        "en-IN": ("Stop. This payment has been blocked. It looks like someone is pressuring you to send money. "
+                  "A bank never asks for money on a phone call or threatens to close your account. "
+                  "Do not tell anyone your PIN or OTP. We are connecting you to a helper now."),
+        "ta-IN": ("நில்லுங்கள். இந்தப் பணப் பரிமாற்றம் நிறுத்தப்பட்டுள்ளது. யாரோ உங்களை அழுத்தம் கொடுத்து பணம் அனுப்பச் "
+                  "சொல்வது போலத் தெரிகிறது. வங்கி ஒருபோதும் போனில் பணம் கேட்காது, கணக்கை மூடுவதாக மிரட்டாது. "
+                  "உங்கள் பின் அல்லது ஓடிபியை யாரிடமும் சொல்லாதீர்கள். உங்களுக்கு உதவ ஒருவரை இப்போது இணைக்கிறோம்."),
+    },
+    "secret": {
+        "hi-IN": SECRET_WARNING_HI,
+        "en-IN": ("Stop! Never say your PIN or OTP out loud. Sahayak will never ask for it. "
+                  "Enter your PIN only with the buttons on the screen."),
+        "ta-IN": ("நில்லுங்கள்! உங்கள் பின் அல்லது ஓடிபியை ஒருபோதும் சத்தமாகச் சொல்லாதீர்கள். சகாயக் அதை ஒருபோதும் கேட்காது. "
+                  "பின்னைத் திரையில் உள்ள பொத்தான்களில் மட்டும் அழுத்துங்கள்."),
+    },
+    "id_number": {
+        "hi-IN": ID_NUMBER_WARNING_HI,
+        "en-IN": "Don't say the full number. We only need the last four digits.",
+        "ta-IN": "முழு எண்ணையும் சொல்ல வேண்டாம். கடைசி நான்கு இலக்கங்கள் மட்டும் போதும்.",
+    },
+}
+
+
+def warning(kind: str, lang: str) -> str:
+    """Fixed safety wording in the user's language (Hindi if unknown)."""
+    table = _WARNINGS[kind]
+    return table.get(lang, table["hi-IN"])
+
 MAX_KEYPAD_ATTEMPTS = 3
 
 ClientNotifier = Callable[[dict], Awaitable[None]]
@@ -49,6 +80,7 @@ class ToolContext:
     latest_image: Optional[bytes] = None
     latest_image_mime: str = "image/jpeg"
     current_application_id: Optional[str] = None
+    lang: str = "hi-IN"
     extra: dict = field(default_factory=dict)
 
 
@@ -608,11 +640,11 @@ async def request_payment(ctx: ToolContext, payee: str, amount: float, purpose: 
         esc = st.create_escalation(sid, "scam", "Payment blocked by Scam Shield",
                                    {"payee": payee, "amount": amount, "purpose": purpose, **assessment.to_dict()})
         st.task_finished(sid, "payment", "blocked_scam")
-        await ctx.notify_client({"type": "scam_blocked", "warning_hi": SCAM_WARNING_HI,
+        await ctx.notify_client({"type": "scam_blocked", "warning": warning("scam", ctx.lang), "warning_hi": SCAM_WARNING_HI,
                                  "signals": assessment.signals, "escalation_id": esc["escalation_id"]})
         return {
             "status": "blocked_scam",
-            "say_this_hi": SCAM_WARNING_HI,
+            "say_this": warning("scam", ctx.lang),
             "instruction": (
                 "Say the warning calmly in the user's language. Do NOT help with this payment in any other way. "
                 "Tell them a human operator has been alerted and will call/assist. Ask if anyone is pressuring them right now."

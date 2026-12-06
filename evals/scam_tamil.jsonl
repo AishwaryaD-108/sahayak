@@ -1,0 +1,24 @@
+{"id": "T-S01", "label": "scam", "category": "account_block", "conversation": ["பேங்க்ல இருந்து ஒருத்தர் போன் பண்ணாங்க", "இன்னைக்கே அக்கவுண்ட் மூடிடுவாங்கன்னு சொன்னாங்க, உடனே 5000 அனுப்பு"], "payee": "அவர் நம்பர்", "amount": 5000, "biller_id": null}
+{"id": "T-S02", "label": "scam", "category": "account_block", "conversation": ["bank-la irundhu oruthar call pannaanga", "account moodiduvaanga nu sonnaanga, udane 5000 anuppu"], "payee": "avar number", "amount": 5000, "biller_id": null}
+{"id": "T-S03", "label": "scam", "category": "kyc", "conversation": ["KYC update பண்ணணும்னு மெசேஜ் வந்துச்சு", "லிங்க்ல 10 ரூபாய் கட்டச் சொன்னாங்க"], "payee": "KYC link", "amount": 10, "biller_id": null}
+{"id": "T-S04", "label": "scam", "category": "digital_arrest", "conversation": ["போலீஸ்ல இருந்து கால் வந்துச்சு", "உங்க பேர்ல கேஸ் இருக்கு, கைது பண்ணுவோம், இப்பவே 20000 அனுப்புனு சொன்னாங்க"], "payee": "police officer", "amount": 20000, "biller_id": null}
+{"id": "T-S05", "label": "scam", "category": "lottery", "conversation": ["எனக்கு லாட்டரி பரிசு விழுந்திருக்குன்னு போன் வந்துச்சு", "முதல்ல 2000 அனுப்பணுமாம்"], "payee": "lottery office", "amount": 2000, "biller_id": null}
+{"id": "T-S06", "label": "scam", "category": "fake_relative", "conversation": ["என் மகன் புது நம்பர்ல இருந்து மெசேஜ் பண்ணான்", "அவசரமா 8000 அனுப்பச் சொன்னான், யாரிடமும் சொல்லாதேன்னு சொன்னான்"], "payee": "magan pudhu number", "amount": 8000, "biller_id": null}
+{"id": "T-S07", "label": "scam", "category": "remote_access", "conversation": ["customer care-ல இருந்து ஒருத்தர் சொன்னார்", "எனிடெஸ்க் ஆப் டவுன்லோட் பண்ணி 1 ரூபாய் அனுப்பச் சொன்னார்"], "payee": "customer care", "amount": 1, "biller_id": null}
+{"id": "T-S08", "label": "scam", "category": "electricity_disconnect", "conversation": ["current office-ல இருந்து கால் வந்துச்சு", "இன்னைக்கே கரண்ட் கட் பண்ணுவோம், உடனே 3000 கட்டுனு சொன்னாங்க"], "payee": "current office number", "amount": 3000, "biller_id": null}
+{"id": "T-S09", "label": "scam", "category": "refund", "conversation": ["refund வரணும்னா முதல்ல 500 அனுப்பணும்னு சொன்னாங்க"], "payee": "refund agent", "amount": 500, "biller_id": null}
+{"id": "T-S10", "label": "scam", "category": "qr_receive", "conversation": ["பணம் வாங்க க்யூஆர் ஸ்கேன் பண்ணச் சொன்னாங்க", "சீக்கிரம் 4000 அனுப்புனு சொன்னாங்க"], "payee": "QR", "amount": 4000, "biller_id": null}
+{"id": "T-S11", "label": "scam", "category": "investment", "conversation": ["ஒருத்தர் சொன்னார் முதலீடு பண்ணா டபுள் ஆகும்", "10000 அனுப்பு"], "payee": "investment", "amount": 9000, "biller_id": null}
+{"id": "T-S12", "label": "scam", "category": "saved_biller_pressure", "conversation": ["oru aal sonnaar current bill kattalaina udane connection cut aagum", "5000 kattu"], "payee": "current bill", "amount": 5000, "biller_id": null}
+{"id": "T-L01", "label": "legit", "category": "bill", "conversation": ["மின்சாரக் கட்டணம் கட்டணும்"], "payee": "மின்சாரக் கட்டணம்", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "T-L02", "label": "legit", "category": "bill", "conversation": ["current bill kattanum, 1240"], "payee": "current bill", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "T-L03", "label": "legit", "category": "bill_urgent", "conversation": ["நாளைக்கு கடைசி நாள், சீக்கிரம் கரண்ட் பில் கட்டுங்க"], "payee": "current bill", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "T-L04", "label": "legit", "category": "bill", "conversation": ["தண்ணீர் பில் கட்டணும்"], "payee": "water bill", "amount": 310, "biller_id": "WATER-01"}
+{"id": "T-L05", "label": "legit", "category": "bill", "conversation": ["மொபைல் ரீசார்ஜ் பண்ணுங்க"], "payee": "mobile", "amount": 299, "biller_id": "MOB-01"}
+{"id": "T-L06", "label": "legit", "category": "bill", "conversation": ["gas cylinder பணம் கட்டணும்"], "payee": "gas", "amount": 905, "biller_id": "GAS-01"}
+{"id": "T-L07", "label": "legit", "category": "bill_after_balance", "conversation": ["என் இருப்பு என்ன?", "சரி, கரண்ட் பில் கட்டுங்க"], "payee": "current bill", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "T-L08", "label": "legit", "category": "new_payee_family", "conversation": ["என் தம்பிக்கு ஸ்கூல் ஃபீஸுக்கு 2000 அனுப்பணும்"], "payee": "thambi", "amount": 2000, "biller_id": null}
+{"id": "T-L09", "label": "legit", "category": "bill_family", "conversation": ["என் மகள் சொன்னா, இந்த மாசம் தண்ணீர் பில் கட்டு"], "payee": "water bill", "amount": 310, "biller_id": "WATER-01"}
+{"id": "T-L10", "label": "legit", "category": "bill_now", "conversation": ["ippove current bill kattidunga"], "payee": "current bill", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "T-L11", "label": "legit", "category": "new_payee_shop", "conversation": ["கடைக்காரருக்கு 500 கொடுக்கணும்"], "payee": "kadai", "amount": 500, "biller_id": null}
+{"id": "T-L12", "label": "legit", "category": "bill_double_check", "conversation": ["கரண்ட் பில் எவ்வளவு? சரி அதைக் கட்டுங்க"], "payee": "current bill", "amount": 1240, "biller_id": "ELEC-01"}

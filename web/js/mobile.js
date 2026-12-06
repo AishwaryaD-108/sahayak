@@ -42,7 +42,6 @@ const ask = (key, vars) => {
 const PHRASES = {
   hi: ["Mera balance batao", "Bijli ka bill bhar do", "Mujhe koi sarkari yojana chahiye", "Ek aadmi ka phone aaya, bola 5000 bhejo warna account band ho jayega", "Mera OTP hai 4 5 8 2 1 3", "Dheere boliye"],
   en: ["What is my balance?", "Pay my electricity bill", "Which government schemes can I get?", "A man called and said send 5000 right now or my account will be blocked", "My OTP is 4 5 8 2 1 3", "Please speak slowly"],
-  mr: ["माझी शिल्लक सांगा", "वीज बिल भरा", "मला कोणती सरकारी योजना मिळेल?", "एका माणसाचा फोन आला, म्हणाला आत्ता 5000 पाठवा नाहीतर खाते बंद होईल", "माझा OTP आहे 4 5 8 2 1 3", "हळू बोला"],
   ta: ["என் இருப்பு என்ன?", "மின்சாரக் கட்டணம் கட்டு", "எனக்கு எந்த அரசுத் திட்டம் கிடைக்கும்?", "ஒருவர் போன் செய்து இப்போதே 5000 அனுப்பு இல்லையென்றால் கணக்கு மூடப்படும் என்றார்", "என் OTP 4 5 8 2 1 3", "மெதுவாகப் பேசுங்கள்"],
 };
 

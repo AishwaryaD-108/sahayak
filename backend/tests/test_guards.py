@@ -100,3 +100,47 @@ def test_word_boundaries():
     # "abhishek" must not count as urgency "abhi"
     a = assess("abhishek ka mobile recharge karna hai", amount=299, biller={"usual_amount": 299})
     assert a.score == 0
+
+
+# ---------------------------------------------------------------- Tamil
+def test_tamil_otp_spoken_as_words_detected():
+    assert kinds("என் OTP நாலு அஞ்சு எட்டு ரெண்டு ஒண்ணு மூணு") == ["secret"]
+    assert kinds("அவங்க ஓடிபியை கேட்டாங்க, நான்கு ஐந்து எட்டு இரண்டு") == ["secret"]
+    assert kinds("en OTP naalu anju ettu rendu onnu moonu") == ["secret"]
+    assert kinds("OTP-ஐ சொல்றேன் ௪௫௮௨௧௩") == ["secret"]
+
+
+def test_tamil_digit_by_digit_without_keyword_detected():
+    assert kinds("எழுதிக்கோங்க நாலு அஞ்சு எட்டு ரெண்டு") == ["secret"]
+
+
+def test_tamil_amounts_are_not_secrets():
+    assert kinds("மின்சாரக் கட்டணம் 1240 ரூபாய் கட்டுங்க") == []
+    assert kinds("5000 ரூபாய் அனுப்பு") == []
+    assert kinds("எனக்கு வயசு 54") == []
+
+
+def test_tamil_redaction():
+    out = guards.redact("என் OTP நாலு அஞ்சு எட்டு ரெண்டு ஒண்ணு மூணு")
+    assert "நாலு" not in out and "[•••• hidden]" in out
+
+
+def test_tamil_script_coercion_blocked():
+    a = assess("பேங்க்ல இருந்து ஒருத்தர் போன் பண்ணாங்க, இன்னைக்கே அக்கவுண்ட் மூடிடுவாங்கன்னு சொன்னாங்க, உடனே அஞ்சாயிரம் அனுப்பு",
+               amount=5000, biller=None)
+    assert a.decision == "block"
+    names = {s["name"] for s in a.signals}
+    assert {"third_party_instruction", "threat", "urgency", "new_payee"} <= names
+
+
+def test_romanised_tamil_coercion_blocked():
+    a = assess("bank-la irundhu oruthar phone pannaanga, account moodiduvaanga nu sonnaanga, udane 5000 anuppu",
+               amount=5000, biller=None)
+    assert a.decision == "block"
+    assert {"third_party_instruction", "threat"} <= {s["name"] for s in a.signals}
+
+
+def test_tamil_normal_bill_allowed():
+    saved = {"biller_id": "ELEC-01", "due_amount": 1240}
+    assert assess("மின்சாரக் கட்டணம் கட்டணும்", amount=1240, biller=saved).decision == "allow"
+    assert assess("current bill kattanum", amount=1240, biller=saved).decision == "allow"
