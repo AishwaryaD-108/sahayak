@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahayak Operator Console</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <style>body { font-size: 16px; }</style>
+</head>
+<body>
+  <main class="wrap wide">
+    <header class="top">
+      <h1>Operator console <small>CSC / bank staff · human-in-the-loop approvals</small></h1>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span id="conn" class="chip" role="status">disconnected</span>
+        <a class="chip" href="/metrics">Metrics</a>
+        <a class="chip" href="/">User app</a>
+      </div>
+    </header>
+
+    <form id="login" class="card" style="max-width:420px;margin:24px auto" hidden>
+      <label for="key"><strong>Operator key</strong></label>
+      <div class="row" style="margin-top:8px">
+        <input id="key" type="password" autocomplete="current-password">
+        <button class="btn">Open</button>
+      </div>
+      <p class="muted" style="font-size:.85rem">Set with OPERATOR_KEY on the server (local default: demo-operator).</p>
+    </form>
+
+    <div id="console" class="grid3" hidden>
+      <section class="card panel" aria-labelledby="hApps">
+        <h2 id="hApps">Applications <span id="appCount" class="chip"></span></h2>
+        <div id="apps" class="stack"></div>
+      </section>
+      <section class="card panel" aria-labelledby="hEsc">
+        <h2 id="hEsc">Escalations &amp; scam alerts <span id="escCount" class="chip"></span></h2>
+        <div id="escs" class="stack"></div>
+      </section>
+      <section class="card panel" aria-labelledby="hFeed">
+        <h2 id="hFeed">Live activity <span id="activeCount" class="chip"></span></h2>
+        <div id="feed" class="feed" aria-live="off"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/static/js/operator.js"></script>
+</body>
+</html>

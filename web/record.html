@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eval Clip Recorder</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <style>body{font-size:16px} .item{display:grid;gap:6px} .item p{margin:0}</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><h1>Eval clip recorder <small>Records 16 kHz mono WAV for evals/audio/&lt;id&gt;.wav</small></h1></header>
+    <div class="card" style="margin-bottom:16px">
+      <ol style="margin:0;padding-left:20px">
+        <li>Pick the script set, then for each script tap <b>Record</b>, read the lines naturally (as a worried user would), tap <b>Stop</b>.</li>
+        <li>Use a quiet room. Noise is added later by the eval at controlled levels.</li>
+        <li>Download each WAV and put it in <code>Sahayak/evals/audio/</code> with its id as the filename.</li>
+        <li>Recordings are of your teammates' voices reading fake scripts. Get their OK before sharing them.</li>
+      </ol>
+      <div class="row" style="margin-top:12px">
+        <label for="set" class="sr-only">Set</label>
+        <select id="set"><option value="heldout">heldout</option><option value="dev">dev</option></select>
+        <button id="load" class="btn">Load scripts</button>
+      </div>
+    </div>
+    <div id="list" class="stack"></div>
+  </main>
+  <script type="module">
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    let ctx, node, stream, chunks = [], current = null;
+
+    function wav(int16) {
+      const b = new ArrayBuffer(44 + int16.length * 2), v = new DataView(b);
+      const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+      w(0, "RIFF"); v.setUint32(4, 36 + int16.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 16000, true);
+      v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data");
+      v.setUint32(40, int16.length * 2, true); new Int16Array(b, 44).set(int16);
+      return new Blob([b], { type: "audio/wav" });
+    }
+
+    async function startRec(id, btn) {
+      ctx = new AudioContext();
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
+      await ctx.audioWorklet.addModule("/static/js/capture-worklet.js");
+      node = new AudioWorkletNode(ctx, "capture-processor");
+      const mute = ctx.createGain(); mute.gain.value = 0;
+      ctx.createMediaStreamSource(stream).connect(node).connect(mute).connect(ctx.destination);
+      chunks = [];
+      node.port.onmessage = (e) => chunks.push(new Int16Array(e.data.pcm));
+      current = id; btn.textContent = "Stop"; btn.classList.add("danger");
+    }
+
+    async function stopRec(btn) {
+      stream.getTracks().forEach((t) => t.stop()); await ctx.close();
+      const total = chunks.reduce((n, c) => n + c.length, 0), all = new Int16Array(total);
+      let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+      const url = URL.createObjectURL(wav(all));
+      const box = btn.closest(".item").querySelector(".out");
+      box.innerHTML = `<audio controls src="${url}"></audio> <a class="btn ghost sm" download="${current}.wav" href="${url}">Download ${current}.wav</a>`;
+      btn.textContent = "Re-record"; btn.classList.remove("danger"); current = null;
+    }
+
+    $("#load").addEventListener("click", async () => {
+      const r = await fetch(`/api/eval-scripts?set=${$("#set").value}`);
+      const items = await r.json();
+      $("#list").innerHTML = items.map((it) => `<article class="item card"><strong>${esc(it.id)}</strong>
+        ${it.conversation.map((l) => `<p lang="hi">“${esc(l)}”</p>`).join("")}
+        <div class="actions"><button class="btn sm" data-id="${esc(it.id)}">Record</button></div><div class="out"></div></article>`).join("");
+    });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-id]"); if (!b) return;
+      if (current === b.dataset.id) stopRec(b); else if (!current) startRec(b.dataset.id, b);
+    });
+  </script>
+</body>
+</html>

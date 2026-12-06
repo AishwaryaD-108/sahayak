@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sahayak Mobile</title>
+<meta name="theme-color" content="#312e81">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/mobile.css?v=3">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></symbol>
+  <symbol id="i-micoff" viewBox="0 0 24 24"><path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V6a3 3 0 0 0-5.7-1.3"/><path d="M19 11a7 7 0 0 1-1.2 3.9M5 11a7 7 0 0 0 10.6 6M12 18v3M3 3l18 18"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2 2.5 2 4 1-1 1-4 1-7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+  <symbol id="i-slow" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l-4-5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6z"/></symbol>
+</svg>
+
+<div class="stage">
+  <div class="device" id="device">
+    <div class="app" id="app">
+
+      <!-- ============================================================ onboarding: language -->
+      <section class="screen" id="s-lang" aria-labelledby="langTitle" hidden>
+        <div class="onb-head">
+          <div class="logo"><svg class="i"><use href="#i-mic"/></svg></div>
+          <h1 id="langTitle" data-t="langTitle"></h1>
+          <p data-t="langSay"></p>
+        </div>
+        <div class="content">
+          <div class="langs" role="radiogroup" aria-labelledby="langTitle">
+            <button class="lang" role="radio" aria-checked="false" data-lang="hi"><span lang="hi">हिंदी</span><small>Hindi</small></button>
+            <button class="lang" role="radio" aria-checked="false" data-lang="en"><span lang="en">English</span><small>अंग्रेज़ी</small></button>
+            <button class="lang" role="radio" aria-checked="false" data-lang="mr"><span lang="mr">मराठी</span><small>Marathi</small></button>
+            <button class="lang" role="radio" aria-checked="false" data-lang="ta"><span lang="ta">தமிழ்</span><small>Tamil</small></button>
+          </div>
+        </div>
+        <footer class="actions"><button class="btn pri" id="langNext" disabled data-t="cont"></button></footer>
+      </section>
+
+      <!-- ============================================================ onboarding: permissions -->
+      <section class="screen" id="s-perm" aria-labelledby="permTitle" hidden>
+        <header class="bar"><button class="iconbtn" data-go="s-lang" data-t-aria="back"><svg class="i"><use href="#i-back"/></svg></button>
+          <h1 class="bar-title" id="permTitle" data-t="permTitle"></h1>
+          <button class="iconbtn" data-speak="perm" data-t-aria="listen"><svg class="i"><use href="#i-speaker"/></svg></button></header>
+        <div class="content">
+          <p class="lead" data-t="permSay"></p>
+          <div class="perm card">
+            <span class="ic indigo"><svg class="i"><use href="#i-mic"/></svg></span>
+            <span><b><span data-t="micT"></span> <small class="req" data-t="required"></small></b><span data-t="micD"></span></span>
+            <button class="mini" id="permMic" data-t="allow"></button>
+          </div>
+          <div class="perm card">
+            <span class="ic rose"><svg class="i"><use href="#i-call"/></svg></span>
+            <span><b data-t="callT"></b><span data-t="callD"></span><span class="demo" lang="en">Browser demo: simulate a call from Help or the tester panel</span></span>
+            <button class="mini" id="permCall" data-t="turnOn"></button>
+          </div>
+          <div class="perm card">
+            <span class="ic green"><svg class="i"><use href="#i-bell"/></svg></span>
+            <span><b data-t="notifT"></b><span data-t="notifD"></span></span>
+            <button class="mini" id="permNotif" data-t="allow"></button>
+          </div>
+        </div>
+        <footer class="actions"><button class="btn pri" data-go="s-trust" data-t="cont"></button></footer>
+      </section>
+
+      <!-- ============================================================ onboarding: trusted person -->
+      <section class="screen" id="s-trust" aria-labelledby="trustTitle" hidden>
+        <header class="bar"><button class="iconbtn" id="trustBack" data-t-aria="back"><svg class="i"><use href="#i-back"/></svg></button>
+          <h1 class="bar-title" id="trustTitle" data-t="trustTitle"></h1>
+          <button class="iconbtn" data-speak="trust" data-t-aria="listen"><svg class="i"><use href="#i-speaker"/></svg></button></header>
+        <div class="content">
+          <div class="illus"><span class="ic indigo big"><svg class="i"><use href="#i-users"/></svg></span></div>
+          <p class="lead" data-t="trustSay"></p>
+          <label class="field-in"><span data-t="name"></span><input id="trustName" autocomplete="off" data-t-ph="namePh"></label>
+          <label class="field-in"><span><span data-t="phone"></span> <small lang="en">(demo, nothing is sent)</small></span><input id="trustPhone" inputmode="tel" autocomplete="off" placeholder="98XXX XXXXX"></label>
+          <p class="note"><svg class="i"><use href="#i-shield"/></svg><span data-t="trustNote"></span></p>
+        </div>
+        <footer class="actions two"><button class="btn sec" id="trustSkip" data-t="later"></button><button class="btn pri" id="trustSave" data-t="add"></button></footer>
+      </section>
+
+      <!-- ============================================================ home -->
+      <section class="screen" id="s-home" aria-labelledby="homeTitle" hidden>
+        <div class="hero">
+          <div class="hero-top">
+            <div><h1 id="homeTitle" data-t="hello"></h1><p class="acct">Gramin Demo Bank · ••4821</p></div>
+            <button class="iconbtn on-dark" data-speak="home" data-t-aria="listen"><svg class="i"><use href="#i-speaker"/></svg></button>
+          </div>
+          <div class="ribbon"><svg class="i"><use href="#i-shield"/></svg><span data-t="trustRibbon"></span></div>
+        </div>
+        <div class="content">
+          <div id="homeStatus"></div>
+          <h2 class="section" data-t="whatToDo"></h2>
+          <div class="tiles">
+            <button class="tile" data-ask="balance"><span class="ic green"><svg class="i"><use href="#i-wallet"/></svg></span><b data-t="tBalance"></b></button>
+            <button class="tile" data-ask="bill"><span class="ic amber"><svg class="i"><use href="#i-bulb"/></svg></span><b data-t="tBill"></b></button>
+            <button class="tile" data-ask="scheme"><span class="ic violet"><svg class="i"><use href="#i-doc"/></svg></span><b data-t="tScheme"></b></button>
+            <button class="tile" data-tab="s-help"><span class="ic sky"><svg class="i"><use href="#i-person"/></svg></span><b data-t="tHelp"></b></button>
+          </div>
+          <p class="hint"><svg class="i"><use href="#i-mic"/></svg><span data-t="homeHint"></span></p>
+        </div>
+      </section>
+
+      <!-- ============================================================ talk -->
+      <section class="screen talk" id="s-talk" aria-labelledby="talkTitle" hidden>
+        <header class="bar"><button class="iconbtn" data-tab="s-home" data-t-aria="tabHome"><svg class="i"><use href="#i-back"/></svg></button>
+          <div class="bar-title"><h1 id="talkTitle" data-t="brand"></h1><span class="state" id="talkState"></span></div>
+          <button class="iconbtn danger" id="endBtn" data-t-aria="end"><svg class="i"><use href="#i-x"/></svg></button></header>
+        <div class="convo" id="convo" role="log" aria-live="off" data-t-aria="brand"></div>
+        <div class="context" id="context"><div id="ctxCard"></div><div id="ctxReply"></div></div>
+        <form class="typebar" id="typebar" hidden>
+          <input id="typeIn" autocomplete="off" data-t-ph="typePh" data-t-aria="typePh">
+          <button class="iconbtn pri" data-t-aria="send"><svg class="i"><use href="#i-send"/></svg></button>
+        </form>
+        <div class="controls">
+          <div class="pills">
+            <button class="pill" data-control="repeat"><svg class="i"><use href="#i-repeat"/></svg><span data-t="repeat"></span></button>
+            <button class="pill" data-control="slower"><svg class="i"><use href="#i-slow"/></svg><span data-t="slower"></span></button>
+            <button class="pill" data-control="human"><svg class="i"><use href="#i-person"/></svg><span data-t="human"></span></button>
+          </div>
+          <div class="orb-row">
+            <button class="side" id="kbBtn" aria-pressed="false"><svg class="i"><use href="#i-keyboard"/></svg><span data-t="type"></span></button>
+            <button class="orb" id="orb" aria-pressed="false" data-t-aria="micT"><svg class="i"><use href="#i-mic"/></svg></button>
+            <button class="side" id="camBtn"><svg class="i"><use href="#i-camera"/></svg><span data-t="photo"></span></button>
+            <span class="orb-label" id="orbLabel" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ my tasks -->
+      <section class="screen" id="s-tasks" aria-labelledby="tasksTitle" hidden>
+        <header class="bar plain"><div><h1 class="title" id="tasksTitle" data-t="tabTasks"></h1><p class="sub" data-t="tasksSub"></p></div>
+          <button class="iconbtn" data-speak="tasks" data-t-aria="listen"><svg class="i"><use href="#i-speaker"/></svg></button></header>
+        <div class="content" id="tasksList"></div>
+      </section>
+
+      <!-- ============================================================ help -->
+      <section class="screen" id="s-help" aria-labelledby="helpTitle" hidden>
+        <header class="bar plain"><div><h1 class="title" id="helpTitle" data-t="tHelp"></h1><p class="sub" data-t="helpSub"></p></div>
+          <button class="iconbtn" data-speak="help" data-t-aria="listen"><svg class="i"><use href="#i-speaker"/></svg></button></header>
+        <div class="content">
+          <button class="row card" id="helpOperator"><span class="ic indigo"><svg class="i"><use href="#i-call"/></svg></span><span><b data-t="talkOp"></b><span>Rampur CSC · Sunil ji (demo)</span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+          <div class="row card static"><span class="ic green"><svg class="i"><use href="#i-pin"/></svg></span><span><b data-t="nearestCsc"></b><span>Rampur CSC · 1.2 km · 9am–6pm (demo)</span></span></div>
+          <button class="row card" id="helpGuide"><span class="ic amber"><svg class="i"><use href="#i-speaker"/></svg></span><span><b data-t="howTo"></b><span data-t="howToSub"></span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+          <button class="row card" id="helpTrust"><span class="ic violet"><svg class="i"><use href="#i-users"/></svg></span><span><b data-t="trustTitle"></b><span id="trustLabel"></span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+          <button class="row card" id="helpLang"><span class="ic sky"><svg class="i"><use href="#i-globe"/></svg></span><span><b data-t="changeLang"></b><span id="langLabel"></span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+          <div class="demo-box" lang="en">
+            <b>Demo controls</b>
+            <label class="switch"><input type="checkbox" class="callToggle"><span>I'm on a phone call (unknown caller)</span></label>
+            <div class="demo-actions"><button class="mini" id="resetOnboard">Restart onboarding</button><button class="mini" id="clearTasks">Clear my tasks</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ tabs + talk button -->
+      <div class="live-pill" id="livePill" hidden><button id="livePillBtn"><span class="dot"></span><span data-t="livePill"></span></button></div>
+      <nav class="tabbar" id="tabbar" hidden>
+        <button data-tab="s-home"><span class="tab-ic"><svg class="i"><use href="#i-home"/></svg></span><span data-t="tabHome"></span></button>
+        <button data-tab="s-tasks"><span class="tab-ic"><svg class="i"><use href="#i-list"/></svg></span><span data-t="tabTasks"></span></button>
+        <button data-tab="s-help"><span class="tab-ic"><svg class="i"><use href="#i-person"/></svg></span><span data-t="tHelp"></span></button>
+      </nav>
+      <button class="fab" id="fab" hidden><svg class="i"><use href="#i-mic"/></svg><span data-t="talk"></span></button>
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- ============================================================ overlays -->
+      <div class="overlay keypad" id="o-keypad" role="dialog" aria-modal="true" aria-labelledby="kpTitle" hidden>
+        <div class="ov-top"><span class="secure"><svg class="i"><use href="#i-lock"/></svg><span data-t="secure"></span></span></div>
+        <div class="kp-head">
+          <div class="kp-payee" id="kpPayee"></div>
+          <h2 id="kpTitle"><span data-t="kpTitle"></span><br><span class="warn" data-t="kpWarn"></span></h2>
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="sr-only" id="kpCount" aria-live="polite"></p>
+          <p class="kp-msg" id="kpMsg" role="alert"></p>
+          <p class="kp-note"><span data-t="kpNote"></span> · <span lang="en">Demo PIN 1234</span></p>
+        </div>
+        <div class="keys">
+          <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+          <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+          <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+          <button data-k="del" data-t-aria="del">⌫</button><button data-k="0">0</button>
+          <button data-k="ok" class="go" data-t-aria="confirm"><svg class="i"><use href="#i-check"/></svg></button>
+        </div>
+        <button class="kp-cancel" id="kpCancel" data-t="cancel"></button>
+      </div>
+
+      <div class="overlay" id="o-result" role="dialog" aria-modal="true" aria-labelledby="resTitle" hidden>
+        <div class="ov-top end"><button class="iconbtn" data-close data-t-aria="close"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <div class="res-body">
+          <div class="bigcheck" id="resIcon"><svg class="i"><use href="#i-check"/></svg></div>
+          <h2 id="resTitle"></h2>
+          <div class="res-amount" id="resAmount"></div>
+          <div class="res-words" id="resWords"></div>
+          <div class="res-sub" id="resSub"></div>
+          <div class="res-row" id="resRow"></div>
+        </div>
+        <footer class="actions two" id="resActions"><button class="btn sec" id="resListen"><svg class="i"><use href="#i-speaker"/></svg><span data-t="listen"></span></button><button class="btn sec" id="resShare"><svg class="i"><use href="#i-share"/></svg><span data-t="share"></span></button></footer>
+      </div>
+
+      <div class="overlay danger" id="o-danger" role="alertdialog" aria-modal="true" aria-labelledby="dgTitle" hidden>
+        <div class="redtop"><span class="dg-icon"><svg class="i" id="dgIcon"><use href="#i-shield"/></svg></span><h2 id="dgTitle"></h2><p id="dgSub"></p></div>
+        <div class="dg-body" id="dgBody"></div>
+        <footer class="actions" id="dgActions"></footer>
+      </div>
+
+      <div class="overlay camera" id="o-camera" role="dialog" aria-modal="true" aria-labelledby="camTitle" hidden>
+        <div class="ov-top"><button class="iconbtn on-dark" id="camClose" data-t-aria="close"><svg class="i"><use href="#i-back"/></svg></button><h2 id="camTitle" data-t="camTitle"></h2><span style="width:44px"></span></div>
+        <div class="viewfinder"><video id="camVideo" playsinline muted></video><div class="frame"><span data-t="camFrame"></span></div></div>
+        <p class="cam-note" data-t="camNote"></p>
+        <div class="cam-actions">
+          <button class="iconbtn on-dark" id="camGallery" data-t-aria="gallery"><svg class="i"><use href="#i-image"/></svg></button>
+          <button class="shutter" id="camShoot" data-t-aria="shoot"></button>
+          <span style="width:44px"></span>
+        </div>
+        <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
+      </div>
+
+      <div class="sheet-wrap" id="o-sheet" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+          <h2 id="shTitle"></h2><div id="shBody"></div>
+          <button class="btn pri" data-close data-t="ok"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="tester" aria-labelledby="tpTitle">
+    <h2 id="tpTitle">Try the Sahayak mobile app</h2>
+    <p class="tp-sub">Connected to the real backend and Gemini 3.8 Live. All accounts and money are fake.</p>
+    <ol class="tp-steps">
+      <li>Pick a language. Every screen and Sahayak's voice switch to it.</li>
+      <li>Tap the big talk button and allow the microphone (earphones help), or tap a tile, or type.</li>
+      <li>When the keypad appears, enter the demo PIN <b>1234</b>.</li>
+      <li>Open the <a href="/operator" target="_blank" rel="noopener">operator console</a> in another tab to approve applications.</li>
+    </ol>
+    <div class="tp-box">
+      <b>Simulate</b>
+      <label class="switch"><input type="checkbox" class="callToggle"><span>I'm on a phone call with an unknown number</span></label>
+      <p class="tp-small">Then ask to pay a bill: the payment is held until you hang up.</p>
+    </div>
+    <div class="tp-box">
+      <b>Things to say <span class="tp-small">(click to send as text)</span></b>
+      <div class="tp-phrases" id="tpPhrases"></div>
+    </div>
+    <div class="tp-box">
+      <b>Under the hood</b>
+      <div class="tp-log" id="tpLog" aria-live="off"><span class="tp-small">Tool calls, Scam Shield checks and latency appear here.</span></div>
+    </div>
+    <p class="tp-small"><a href="/metrics" target="_blank" rel="noopener">Metrics</a> · <a href="/" target="_blank" rel="noopener">Web app</a></p>
+  </aside>
+</div>
+
+<noscript><p style="padding:16px">Sahayak needs JavaScript.</p></noscript>
+<script type="module" src="/static/js/mobile.js?v=3"></script>
+</body>
+</html>

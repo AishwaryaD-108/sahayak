@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+*.key.json
+service-account*.json
+__pycache__/
+.venv/
+node_modules/
+dist/
+.DS_Store
+evals/results/raw/
+evals/audio/*.wav
+evals/noise/*.wav
+backend/hello_reply.wav
+.pytest_cache/
+
+# not published: large media, editable decks, internal setup notes (personal accounts/billing)
+demo_video/*.mp4
+*.key
+*.pptx
+Sahayak_Idea_Submission.pdf
+Sahayak_Deck_v2.pdf
+docs/GCP_SETUP.md
+docs/*.html

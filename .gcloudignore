@@ -1,0 +1,18 @@
+# Only what the Dockerfile needs goes to Cloud Build.
+.gcloudignore
+.git
+.gitignore
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+demo_video/
+docs/
+*.key
+*.pptx
+*.pdf
+*.wav
+backend/tests
+backend/scripts
+evals/audio
+evals/noise

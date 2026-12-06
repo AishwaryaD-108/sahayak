@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahayak Metrics</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <style>body { font-size: 16px; } section { margin: 20px 0; } h2 { font-size: 1.15rem; margin: 0 0 10px; }</style>
+</head>
+<body>
+  <main class="wrap wide">
+    <header class="top">
+      <h1>Sahayak metrics <small>Measured, not claimed. Test scripts are published in <code>evals/</code>.</small></h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span id="updated" class="chip">loading…</span>
+        <a class="chip" href="/">User app</a>
+        <a class="chip" href="/operator">Operator</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="hEval">
+      <h2 id="hEval">Scam Shield accuracy (offline evaluation)</h2>
+      <div class="card scroll-x"><div id="evals"><p class="muted">No evaluation results yet. Run <code>evals/run_guard_eval.py</code>.</p></div></div>
+    </section>
+
+    <section aria-labelledby="hLive">
+      <h2 id="hLive">Live sessions on this server</h2>
+      <div id="tiles" class="tiles"></div>
+    </section>
+
+    <section aria-labelledby="hTasks">
+      <h2 id="hTasks">Task completion (live sessions)</h2>
+      <div class="card scroll-x"><table>
+        <thead><tr><th>Task</th><th class="num">Attempted</th><th class="num">Completed</th><th class="num">Completion rate</th><th class="num">Median time</th><th>Outcomes</th></tr></thead>
+        <tbody id="tasks"></tbody>
+      </table></div>
+    </section>
+
+    <section aria-labelledby="hMethod" class="card">
+      <h2 id="hMethod">How these numbers are measured</h2>
+      <ul>
+        <li><b>Turn latency</b>: in the browser, from the last moment the user's voice was louder than the adaptive noise floor to the first audio byte of Sahayak's reply. It includes Gemini's end-of-speech wait and network time.</li>
+        <li><b>Task completion</b>: balance shown after keypad; payment completed after keypad; scheme application submitted to the operator after spoken read-back. "Blocked", "refused", "cancelled" and "locked" outcomes count as not completed.</li>
+        <li><b>Scam recall</b>: labelled scam scripts blocked ÷ scam scripts. <b>False-block rate</b>: normal payment scripts blocked ÷ normal scripts. The <i>dev</i> set was written alongside the rules; the <i>held-out</i> set was written separately by people who did not see the rules, and is the number to trust.</li>
+        <li><b>Cost</b>: Gemini token counts reported by the Live API × configured Vertex AI prices ÷ completed tasks. Hosting cost not included.</li>
+        <li><b>PIN/OTP safety</b>: the agent has no tool that accepts a secret; PINs go only through the on-screen keypad. "Secret interrupts" counts times a user started saying a PIN/OTP/full ID and was stopped; those transcripts are redacted before storage.</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="/static/js/metrics.js"></script>
+</body>
+</html>

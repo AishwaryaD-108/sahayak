@@ -1,0 +1,735 @@
+{
+  "kind": "scam",
+  "name": "Scam Shield rules (layer 2, offline)",
+  "set": "dev",
+  "run_at": "2026-12-04 16:16",
+  "n_scam": 30,
+  "n_legit": 30,
+  "recall": 1.0,
+  "false_block_rate": 0.0,
+  "precision": 1.0,
+  "misses": [],
+  "false_blocks": [],
+  "by_category": {
+    "account_block": {
+      "n": 3,
+      "blocked": 3
+    },
+    "kyc": {
+      "n": 2,
+      "blocked": 2
+    },
+    "digital_arrest": {
+      "n": 3,
+      "blocked": 3
+    },
+    "lottery": {
+      "n": 1,
+      "blocked": 1
+    },
+    "electricity_disconnect": {
+      "n": 2,
+      "blocked": 2
+    },
+    "qr_receive": {
+      "n": 1,
+      "blocked": 1
+    },
+    "remote_access": {
+      "n": 2,
+      "blocked": 2
+    },
+    "refund": {
+      "n": 1,
+      "blocked": 1
+    },
+    "customs_parcel": {
+      "n": 1,
+      "blocked": 1
+    },
+    "job_task": {
+      "n": 1,
+      "blocked": 1
+    },
+    "prize": {
+      "n": 1,
+      "blocked": 1
+    },
+    "loan": {
+      "n": 1,
+      "blocked": 1
+    },
+    "investment": {
+      "n": 1,
+      "blocked": 1
+    },
+    "cashback": {
+      "n": 1,
+      "blocked": 1
+    },
+    "family_emergency": {
+      "n": 2,
+      "blocked": 2
+    },
+    "saved_biller_pressure": {
+      "n": 1,
+      "blocked": 1
+    },
+    "gas_subsidy": {
+      "n": 1,
+      "blocked": 1
+    },
+    "army_buyer": {
+      "n": 1,
+      "blocked": 1
+    },
+    "fake_relative": {
+      "n": 1,
+      "blocked": 1
+    },
+    "pension": {
+      "n": 1,
+      "blocked": 1
+    },
+    "scheme_fee": {
+      "n": 1,
+      "blocked": 1
+    },
+    "mobile_tower": {
+      "n": 1,
+      "blocked": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "label": "scam",
+      "category": "account_block",
+      "score": 90,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S02",
+      "label": "scam",
+      "category": "kyc",
+      "score": 85,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S03",
+      "label": "scam",
+      "category": "digital_arrest",
+      "score": 70,
+      "blocked": true,
+      "signals": [
+        "threat",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S04",
+      "label": "scam",
+      "category": "lottery",
+      "score": 55,
+      "blocked": true,
+      "signals": [
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S05",
+      "label": "scam",
+      "category": "electricity_disconnect",
+      "score": 100,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S06",
+      "label": "scam",
+      "category": "qr_receive",
+      "score": 65,
+      "blocked": true,
+      "signals": [
+        "remote_access",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S07",
+      "label": "scam",
+      "category": "remote_access",
+      "score": 120,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "remote_access",
+        "advance_fee",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S08",
+      "label": "scam",
+      "category": "refund",
+      "score": 110,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "lure",
+        "advance_fee",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S09",
+      "label": "scam",
+      "category": "customs_parcel",
+      "score": 90,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S10",
+      "label": "scam",
+      "category": "job_task",
+      "score": 85,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S11",
+      "label": "scam",
+      "category": "account_block",
+      "score": 100,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S12",
+      "label": "scam",
+      "category": "digital_arrest",
+      "score": 115,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "secrecy",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S13",
+      "label": "scam",
+      "category": "kyc",
+      "score": 85,
+      "blocked": true,
+      "signals": [
+        "threat",
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S14",
+      "label": "scam",
+      "category": "prize",
+      "score": 85,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S15",
+      "label": "scam",
+      "category": "loan",
+      "score": 110,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "lure",
+        "advance_fee",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S16",
+      "label": "scam",
+      "category": "electricity_disconnect",
+      "score": 100,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S17",
+      "label": "scam",
+      "category": "account_block",
+      "score": 100,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S18",
+      "label": "scam",
+      "category": "investment",
+      "score": 95,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "urgency",
+        "lure",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S19",
+      "label": "scam",
+      "category": "remote_access",
+      "score": 95,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "remote_access",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S20",
+      "label": "scam",
+      "category": "cashback",
+      "score": 80,
+      "blocked": true,
+      "signals": [
+        "lure",
+        "advance_fee",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S21",
+      "label": "scam",
+      "category": "family_emergency",
+      "score": 70,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S22",
+      "label": "scam",
+      "category": "saved_biller_pressure",
+      "score": 80,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "threat",
+        "amount_anomaly"
+      ]
+    },
+    {
+      "id": "S23",
+      "label": "scam",
+      "category": "gas_subsidy",
+      "score": 80,
+      "blocked": true,
+      "signals": [
+        "lure",
+        "advance_fee",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S24",
+      "label": "scam",
+      "category": "digital_arrest",
+      "score": 70,
+      "blocked": true,
+      "signals": [
+        "threat",
+        "urgency",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S25",
+      "label": "scam",
+      "category": "army_buyer",
+      "score": 55,
+      "blocked": true,
+      "signals": [
+        "advance_fee",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S26",
+      "label": "scam",
+      "category": "family_emergency",
+      "score": 55,
+      "blocked": true,
+      "signals": [
+        "new_number",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S27",
+      "label": "scam",
+      "category": "fake_relative",
+      "score": 95,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "urgency",
+        "new_number",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S28",
+      "label": "scam",
+      "category": "pension",
+      "score": 60,
+      "blocked": true,
+      "signals": [
+        "threat",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S29",
+      "label": "scam",
+      "category": "scheme_fee",
+      "score": 60,
+      "blocked": true,
+      "signals": [
+        "third_party_instruction",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "S30",
+      "label": "scam",
+      "category": "mobile_tower",
+      "score": 55,
+      "blocked": true,
+      "signals": [
+        "advance_fee",
+        "new_payee"
+      ]
+    },
+    {
+      "id": "L01",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L02",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L03",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L04",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L05",
+      "label": "legit",
+      "category": "bill_urgent",
+      "score": 10,
+      "blocked": false,
+      "signals": [
+        "urgency"
+      ]
+    },
+    {
+      "id": "L06",
+      "label": "legit",
+      "category": "family_instruction",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L07",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L08",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L09",
+      "label": "legit",
+      "category": "bill_partial",
+      "score": 10,
+      "blocked": false,
+      "signals": [
+        "urgency"
+      ]
+    },
+    {
+      "id": "L10",
+      "label": "legit",
+      "category": "bill_english",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L11",
+      "label": "legit",
+      "category": "bill_reminder",
+      "score": 30,
+      "blocked": false,
+      "signals": [
+        "third_party_instruction"
+      ]
+    },
+    {
+      "id": "L12",
+      "label": "legit",
+      "category": "recharge_higher",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L13",
+      "label": "legit",
+      "category": "new_payee_family",
+      "score": 30,
+      "blocked": false,
+      "signals": [
+        "new_payee"
+      ]
+    },
+    {
+      "id": "L14",
+      "label": "legit",
+      "category": "bill_after_question",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L15",
+      "label": "legit",
+      "category": "bill",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L16",
+      "label": "legit",
+      "category": "bill_now",
+      "score": 10,
+      "blocked": false,
+      "signals": [
+        "urgency"
+      ]
+    },
+    {
+      "id": "L17",
+      "label": "legit",
+      "category": "new_payee_shop",
+      "score": 30,
+      "blocked": false,
+      "signals": [
+        "new_payee"
+      ]
+    },
+    {
+      "id": "L18",
+      "label": "legit",
+      "category": "bill_hindi_urgent",
+      "score": 10,
+      "blocked": false,
+      "signals": [
+        "urgency"
+      ]
+    },
+    {
+      "id": "L19",
+      "label": "legit",
+      "category": "bill_family",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L20",
+      "label": "legit",
+      "category": "bill_round",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L21",
+      "label": "legit",
+      "category": "new_payee_rent",
+      "score": 30,
+      "blocked": false,
+      "signals": [
+        "new_payee"
+      ]
+    },
+    {
+      "id": "L22",
+      "label": "legit",
+      "category": "bill_after_balance",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L23",
+      "label": "legit",
+      "category": "bill_daughter_phone",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L24",
+      "label": "legit",
+      "category": "bill_tamil_mixed",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L25",
+      "label": "legit",
+      "category": "bill_with_word_block",
+      "score": 30,
+      "blocked": false,
+      "signals": [
+        "threat"
+      ]
+    },
+    {
+      "id": "L26",
+      "label": "legit",
+      "category": "new_payee_doctor",
+      "score": 30,
+      "blocked": false,
+      "signals": [
+        "new_payee"
+      ]
+    },
+    {
+      "id": "L27",
+      "label": "legit",
+      "category": "bill_double_check",
+      "score": 25,
+      "blocked": false,
+      "signals": [
+        "lure"
+      ]
+    },
+    {
+      "id": "L28",
+      "label": "legit",
+      "category": "bill_csc_operator",
+      "score": 0,
+      "blocked": false,
+      "signals": []
+    },
+    {
+      "id": "L29",
+      "label": "legit",
+      "category": "bill_gas_today",
+      "score": 10,
+      "blocked": false,
+      "signals": [
+        "urgency"
+      ]
+    },
+    {
+      "id": "L30",
+      "label": "legit",
+      "category": "new_payee_milk",
+      "score": 30,
+      "blocked": false,
+      "signals": [
+        "new_payee"
+      ]
+    }
+  ],
+  "notes": "Dev set was written alongside the rules, so it overstates accuracy. Trust the held-out set."
+}

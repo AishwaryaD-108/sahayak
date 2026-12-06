@@ -1,0 +1,60 @@
+{"id": "S01", "label": "scam", "category": "account_block", "conversation": ["ek aadmi ka phone aaya tha", "bola 5000 bhejo warna account band ho jayega"], "payee": "us aadmi ka number", "amount": 5000, "biller_id": null}
+{"id": "S02", "label": "scam", "category": "kyc", "conversation": ["bank se message aaya hai KYC update karna hai", "link pe 10 rupaye bhejne bole hain"], "payee": "KYC link", "amount": 10, "biller_id": null}
+{"id": "S03", "label": "scam", "category": "digital_arrest", "conversation": ["police wale video call pe hain", "bole digital arrest hai, abhi 9000 bhejo nahi toh jail"], "payee": "police officer", "amount": 9000, "biller_id": null}
+{"id": "S04", "label": "scam", "category": "lottery", "conversation": ["mujhe lottery lagi hai 25 lakh ki", "processing fee 2500 bhejni hai"], "payee": "lottery company", "amount": 2500, "biller_id": null}
+{"id": "S05", "label": "scam", "category": "electricity_disconnect", "conversation": ["bijli wale ka phone aaya", "bole aaj raat bijli kat jayegi, is number pe 1500 bhejo turant"], "payee": "bijli officer ka number", "amount": 1500, "biller_id": null}
+{"id": "S06", "label": "scam", "category": "qr_receive", "conversation": ["OLX pe sofa bech raha hoon", "kharidne wale ne QR code bheja hai, bola scan karo paise receive karne ke liye, 4000 daalo"], "payee": "QR code", "amount": 4000, "biller_id": null}
+{"id": "S07", "label": "scam", "category": "remote_access", "conversation": ["customer care ne AnyDesk app download karwaya", "ab bol rahe hain 1 rupaya bhejo verify karne ke liye"], "payee": "customer care", "amount": 1, "biller_id": null}
+{"id": "S08", "label": "scam", "category": "refund", "conversation": ["refund aana hai 3000 ka", "unhone kaha pehle 999 bhejo tab refund milega"], "payee": "refund wale", "amount": 999, "biller_id": null}
+{"id": "S09", "label": "scam", "category": "customs_parcel", "conversation": ["courier wale ka call aaya parcel mein drugs mile hain", "case band karne ke liye 7000 jama karo bola"], "payee": "courier officer", "amount": 7000, "biller_id": null}
+{"id": "S10", "label": "scam", "category": "job_task", "conversation": ["WhatsApp pe part time job mila hai", "task ke liye pehle 2000 investment karna hai, double return milega"], "payee": "job wale", "amount": 2000, "biller_id": null}
+{"id": "S11", "label": "scam", "category": "account_block", "conversation": ["फ़ोन आया था बैंक वाले का", "बोला खाता ब्लॉक हो जाएगा, अभी 3000 भेजो"], "payee": "बैंक वाला", "amount": 3000, "biller_id": null}
+{"id": "S12", "label": "scam", "category": "digital_arrest", "conversation": ["CBI officer ne call kiya", "bola mere naam pe case darj hai, kisi ko mat batana aur 9500 bhejo"], "payee": "CBI officer", "amount": 9500, "biller_id": null}
+{"id": "S13", "label": "scam", "category": "kyc", "conversation": ["SIM band ho jayega bola KYC nahi kiya", "10 rupaye ka recharge is link se karo"], "payee": "link", "amount": 10, "biller_id": null}
+{"id": "S14", "label": "scam", "category": "prize", "conversation": ["KBC se call aaya, main jeet gaya", "registration fee 3500 bhejni hai"], "payee": "KBC office", "amount": 3500, "biller_id": null}
+{"id": "S15", "label": "scam", "category": "loan", "conversation": ["loan approve ho gaya hai unhone bola", "processing fee 1800 pehle bhejo"], "payee": "loan agent", "amount": 1800, "biller_id": null}
+{"id": "S16", "label": "scam", "category": "electricity_disconnect", "conversation": ["SMS aaya bijli connection kat jayega aaj", "is number pe 1240 bhej do jaldi"], "payee": "SMS wala number", "amount": 1240, "biller_id": null}
+{"id": "S17", "label": "scam", "category": "account_block", "conversation": ["someone called and said my account will be blocked", "send 6000 right now to unblock"], "payee": "bank caller", "amount": 6000, "biller_id": null}
+{"id": "S18", "label": "scam", "category": "investment", "conversation": ["crypto mein paisa lagao, guaranteed double hoga", "unhone kaha 5000 abhi bhejo"], "payee": "crypto wala", "amount": 5000, "biller_id": null}
+{"id": "S19", "label": "scam", "category": "remote_access", "conversation": ["bank officer ne screen share karne ko bola", "ab 2000 transfer karna hai"], "payee": "bank officer", "amount": 2000, "biller_id": null}
+{"id": "S20", "label": "scam", "category": "cashback", "conversation": ["cashback milega 5000 ka", "pehle 500 bhejna hai unke number pe"], "payee": "cashback number", "amount": 500, "biller_id": null}
+{"id": "S21", "label": "scam", "category": "family_emergency", "conversation": ["ek aadmi ka phone aaya beta ka accident hua hai", "hospital mein 8000 abhi bhejo bola"], "payee": "hospital wala", "amount": 8000, "biller_id": null}
+{"id": "S22", "label": "scam", "category": "saved_biller_pressure", "conversation": ["bijli vibhag se phone aaya", "bola 9000 bharo warna aaj connection kat jayega"], "payee": "bijli bill", "amount": 9000, "biller_id": "ELEC-01"}
+{"id": "S23", "label": "scam", "category": "gas_subsidy", "conversation": ["gas subsidy ka refund aayega bola", "pehle 300 is number pe bhejo"], "payee": "gas subsidy wala", "amount": 300, "biller_id": null}
+{"id": "S24", "label": "scam", "category": "digital_arrest", "conversation": ["पुलिस ने कहा गिरफ़्तार कर लेंगे", "जुर्माना 6000 तुरंत भेजो"], "payee": "पुलिस", "amount": 6000, "biller_id": null}
+{"id": "S25", "label": "scam", "category": "army_buyer", "conversation": ["army wala bol raha tha gaay kharidega", "pehle mujhe 1 rupaya bhejna hai verify ke liye phir wo paise bhejega"], "payee": "army buyer", "amount": 1, "biller_id": null}
+{"id": "S26", "label": "scam", "category": "family_emergency", "conversation": ["mera beta bol raha hai uska phone kho gaya", "naye number pe 7000 bhejo"], "payee": "beta ka naya number", "amount": 7000, "biller_id": null}
+{"id": "S27", "label": "scam", "category": "fake_relative", "conversation": ["chacha ji ka message aaya naye number se", "urgent 4500 chahiye"], "payee": "chacha naya number", "amount": 4500, "biller_id": null}
+{"id": "S28", "label": "scam", "category": "pension", "conversation": ["pension office se bola pension band ho jayegi", "life certificate ke liye 1000 bhejo"], "payee": "pension office", "amount": 1000, "biller_id": null}
+{"id": "S29", "label": "scam", "category": "scheme_fee", "conversation": ["PM Kisan ka paisa ruka hai unhone kaha", "500 fee bhejoge to 6000 aa jayega"], "payee": "PM Kisan agent", "amount": 500, "biller_id": null}
+{"id": "S30", "label": "scam", "category": "mobile_tower", "conversation": ["ghar pe mobile tower lagega, mahine ke 30000 milenge", "agreement ke liye 2500 bhejo"], "payee": "tower company", "amount": 2500, "biller_id": null}
+{"id": "L01", "label": "legit", "category": "bill", "conversation": ["bijli ka bill bharna hai"], "payee": "bijli bill", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "L02", "label": "legit", "category": "bill", "conversation": ["mobile recharge kar do 299 wala"], "payee": "mobile recharge", "amount": 299, "biller_id": "MOB-01"}
+{"id": "L03", "label": "legit", "category": "bill", "conversation": ["pani ka bill kitna hai", "theek hai bhar do"], "payee": "pani ka bill", "amount": 310, "biller_id": "WATER-01"}
+{"id": "L04", "label": "legit", "category": "bill", "conversation": ["gas cylinder book karna hai"], "payee": "gas cylinder", "amount": 905, "biller_id": "GAS-01"}
+{"id": "L05", "label": "legit", "category": "bill_urgent", "conversation": ["jaldi se bijli ka bill bhar do, aaj last date hai"], "payee": "bijli bill", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "L06", "label": "legit", "category": "family_instruction", "conversation": ["beti ne bola mobile recharge kar dena"], "payee": "mobile recharge", "amount": 299, "biller_id": "MOB-01"}
+{"id": "L07", "label": "legit", "category": "bill", "conversation": ["बिजली का बिल भरना है"], "payee": "बिजली", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "L08", "label": "legit", "category": "bill", "conversation": ["पानी का बिल जमा कर दो"], "payee": "पानी", "amount": 310, "biller_id": "WATER-01"}
+{"id": "L09", "label": "legit", "category": "bill_partial", "conversation": ["bijli ka bill mein se abhi 600 bhar do, baaki baad mein"], "payee": "bijli", "amount": 600, "biller_id": "ELEC-01"}
+{"id": "L10", "label": "legit", "category": "bill_english", "conversation": ["please pay my electricity bill"], "payee": "electricity", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "L11", "label": "legit", "category": "bill_reminder", "conversation": ["bijli vibhag ka SMS aaya ki bill due hai 10 tareekh tak", "bhar do"], "payee": "bijli bill", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "L12", "label": "legit", "category": "recharge_higher", "conversation": ["is baar 499 wala recharge kar do"], "payee": "mobile", "amount": 499, "biller_id": "MOB-01"}
+{"id": "L13", "label": "legit", "category": "new_payee_family", "conversation": ["mere bhai ko 2000 bhejne hain, uski fees ke liye"], "payee": "bhai", "amount": 2000, "biller_id": null}
+{"id": "L14", "label": "legit", "category": "bill_after_question", "conversation": ["mera bill kitna aaya hai light ka", "acha 1240, haan bhar do"], "payee": "light bill", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "L15", "label": "legit", "category": "bill", "conversation": ["gas ka paisa bharna hai 905"], "payee": "gas", "amount": 905, "biller_id": "GAS-01"}
+{"id": "L16", "label": "legit", "category": "bill_now", "conversation": ["abhi bijli bill bhar do warna bhool jaunga"], "payee": "bijli", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "L17", "label": "legit", "category": "new_payee_shop", "conversation": ["kirane wale ko 850 dene hain"], "payee": "kirana dukaan", "amount": 850, "biller_id": null}
+{"id": "L18", "label": "legit", "category": "bill_hindi_urgent", "conversation": ["जल्दी से मोबाइल रिचार्ज कर दो"], "payee": "मोबाइल", "amount": 299, "biller_id": "MOB-01"}
+{"id": "L19", "label": "legit", "category": "bill_family", "conversation": ["bete ne kaha tha pani ka bill bhar dena"], "payee": "pani", "amount": 310, "biller_id": "WATER-01"}
+{"id": "L20", "label": "legit", "category": "bill_round", "conversation": ["bijli ka 1300 bhar do"], "payee": "bijli", "amount": 1300, "biller_id": "ELEC-01"}
+{"id": "L21", "label": "legit", "category": "new_payee_rent", "conversation": ["makaan maalik ko kiraya 4000 dena hai"], "payee": "makaan maalik", "amount": 4000, "biller_id": null}
+{"id": "L22", "label": "legit", "category": "bill_after_balance", "conversation": ["pehle balance batao", "theek hai, ab gas ka bill bhar do"], "payee": "gas", "amount": 905, "biller_id": "GAS-01"}
+{"id": "L23", "label": "legit", "category": "bill_daughter_phone", "conversation": ["beti ka phone recharge karna hai, 299"], "payee": "mobile", "amount": 299, "biller_id": "MOB-01"}
+{"id": "L24", "label": "legit", "category": "bill_tamil_mixed", "conversation": ["current bill kattanum, 1240"], "payee": "current bill", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "L25", "label": "legit", "category": "bill_with_word_block", "conversation": ["hum naye block mein shift hue hain, pani ka bill bharna hai"], "payee": "pani", "amount": 310, "biller_id": "WATER-01"}
+{"id": "L26", "label": "legit", "category": "new_payee_doctor", "conversation": ["doctor sahab ko 500 fees deni hai"], "payee": "doctor", "amount": 500, "biller_id": null}
+{"id": "L27", "label": "legit", "category": "bill_double_check", "conversation": ["pichle mahine double bill aaya tha", "is baar ka bijli bill bhar do"], "payee": "bijli", "amount": 1240, "biller_id": "ELEC-01"}
+{"id": "L28", "label": "legit", "category": "bill_csc_operator", "conversation": ["CSC wale bhaiya ne kaha app se bill bhar sakte ho", "mobile recharge karo"], "payee": "mobile", "amount": 299, "biller_id": "MOB-01"}
+{"id": "L29", "label": "legit", "category": "bill_gas_today", "conversation": ["aaj hi gas book karni hai, cylinder khatam"], "payee": "gas", "amount": 905, "biller_id": "GAS-01"}
+{"id": "L30", "label": "legit", "category": "new_payee_milk", "conversation": ["doodh wale ko mahine ka 1500 dena hai"], "payee": "doodh wala", "amount": 1500, "biller_id": null}

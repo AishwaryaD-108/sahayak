@@ -1,0 +1,127 @@
+{
+  "_note": "ALL DATA IS FAKE. Invented people, accounts and billers for the demo. The keypad PIN is a demo value, not a real secret.",
+  "account": {
+    "account_id": "DEMO-ACC-001",
+    "holder_name": "Ramesh Kumar",
+    "holder_name_hi": "रमेश कुमार",
+    "masked_account": "XXXX XXXX 4821",
+    "balance": 18450.0,
+    "daily_limit": 10000.0,
+    "demo_keypad_pin": "1234"
+  },
+  "billers": [
+    {
+      "biller_id": "ELEC-01",
+      "name": "Bijli Vibhag (demo electricity board)",
+      "name_hi": "बिजली विभाग",
+      "aliases": ["bijli", "light", "electricity", "बिजली", "लाइट", "current"],
+      "consumer_no_masked": "XXXX7716",
+      "due_amount": 1240.0,
+      "usual_amount": 1100.0,
+      "due_date": "2026-12-10"
+    },
+    {
+      "biller_id": "MOB-01",
+      "name": "Mobile recharge (demo telecom)",
+      "name_hi": "मोबाइल रिचार्ज",
+      "aliases": ["mobile", "recharge", "phone", "मोबाइल", "रिचार्ज", "फ़ोन"],
+      "consumer_no_masked": "98XXXXXX12",
+      "due_amount": 299.0,
+      "usual_amount": 299.0,
+      "due_date": "2026-12-08"
+    },
+    {
+      "biller_id": "WATER-01",
+      "name": "Jal Board (demo water)",
+      "name_hi": "पानी का बिल",
+      "aliases": ["pani", "water", "jal", "पानी", "जल"],
+      "consumer_no_masked": "XXXX3390",
+      "due_amount": 310.0,
+      "usual_amount": 300.0,
+      "due_date": "2026-12-15"
+    },
+    {
+      "biller_id": "GAS-01",
+      "name": "LPG cylinder booking (demo)",
+      "name_hi": "गैस सिलेंडर",
+      "aliases": ["gas", "cylinder", "lpg", "गैस", "सिलेंडर"],
+      "consumer_no_masked": "XXXX5512",
+      "due_amount": 905.0,
+      "usual_amount": 905.0,
+      "due_date": "2026-12-12"
+    }
+  ],
+  "schemes": [
+    {
+      "scheme_id": "PMKISAN",
+      "name": "PM-KISAN",
+      "name_hi": "पीएम किसान सम्मान निधि",
+      "benefit_hi": "किसान परिवार को साल में 6000 रुपये, तीन किस्तों में सीधे बैंक खाते में।",
+      "benefit_en": "Rs 6,000 a year to landholding farmer families, in three instalments, paid to the bank account.",
+      "rules_summary": "Simplified for the demo: owns cultivable farmland; not an income-tax payer; not a government employee or institutional landholder.",
+      "source": "https://pmkisan.gov.in (verify on myscheme.gov.in)",
+      "fields": [
+        {"name": "full_name", "label_hi": "पूरा नाम", "required": true, "type": "text"},
+        {"name": "age", "label_hi": "उम्र", "required": true, "type": "int", "min": 18, "max": 120},
+        {"name": "gender", "label_hi": "लिंग", "required": true, "type": "choice", "choices": ["male", "female", "other"]},
+        {"name": "state", "label_hi": "राज्य", "required": true, "type": "text"},
+        {"name": "district", "label_hi": "ज़िला", "required": true, "type": "text"},
+        {"name": "village", "label_hi": "गाँव", "required": true, "type": "text"},
+        {"name": "land_acres", "label_hi": "ज़मीन कितने एकड़", "required": true, "type": "float", "min": 0.01, "max": 1000},
+        {"name": "id_last4", "label_hi": "पहचान पत्र के आख़िरी 4 अंक", "required": true, "type": "last4"}
+      ]
+    },
+    {
+      "scheme_id": "UJJWALA",
+      "name": "PM Ujjwala Yojana",
+      "name_hi": "प्रधानमंत्री उज्ज्वला योजना",
+      "benefit_hi": "गरीब परिवार की महिला के नाम पर मुफ़्त एलपीजी गैस कनेक्शन।",
+      "benefit_en": "Free LPG connection in the name of an adult woman from a poor household.",
+      "rules_summary": "Simplified for the demo: applicant is a woman aged 18+; household has no LPG connection; poor household (annual income under Rs 1,00,000 used as a demo proxy).",
+      "source": "https://pmuy.gov.in (verify on myscheme.gov.in)",
+      "fields": [
+        {"name": "full_name", "label_hi": "पूरा नाम", "required": true, "type": "text"},
+        {"name": "age", "label_hi": "उम्र", "required": true, "type": "int", "min": 18, "max": 120},
+        {"name": "state", "label_hi": "राज्य", "required": true, "type": "text"},
+        {"name": "district", "label_hi": "ज़िला", "required": true, "type": "text"},
+        {"name": "village", "label_hi": "गाँव", "required": true, "type": "text"},
+        {"name": "family_members", "label_hi": "परिवार में कितने लोग", "required": true, "type": "int", "min": 1, "max": 30},
+        {"name": "id_last4", "label_hi": "पहचान पत्र के आख़िरी 4 अंक", "required": true, "type": "last4"}
+      ]
+    },
+    {
+      "scheme_id": "APY",
+      "name": "Atal Pension Yojana",
+      "name_hi": "अटल पेंशन योजना",
+      "benefit_hi": "60 साल के बाद हर महीने 1000 से 5000 रुपये तक की पेंशन, छोटी मासिक जमा पर।",
+      "benefit_en": "Guaranteed monthly pension of Rs 1,000–5,000 after age 60 for small monthly contributions.",
+      "rules_summary": "Simplified for the demo: age 18–40; has a bank account; not an income-tax payer.",
+      "source": "https://www.npscra.nsdl.co.in (verify on myscheme.gov.in)",
+      "fields": [
+        {"name": "full_name", "label_hi": "पूरा नाम", "required": true, "type": "text"},
+        {"name": "age", "label_hi": "उम्र", "required": true, "type": "int", "min": 18, "max": 40},
+        {"name": "gender", "label_hi": "लिंग", "required": true, "type": "choice", "choices": ["male", "female", "other"]},
+        {"name": "pension_amount", "label_hi": "हर महीने कितनी पेंशन चाहिए", "required": true, "type": "choice", "choices": ["1000", "2000", "3000", "4000", "5000"]},
+        {"name": "nominee_name", "label_hi": "नॉमिनी का नाम", "required": true, "type": "text"},
+        {"name": "id_last4", "label_hi": "पहचान पत्र के आख़िरी 4 अंक", "required": true, "type": "last4"}
+      ]
+    },
+    {
+      "scheme_id": "PMJJBY",
+      "name": "PM Jeevan Jyoti Bima Yojana",
+      "name_hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+      "benefit_hi": "साल में 436 रुपये में 2 लाख रुपये का जीवन बीमा।",
+      "benefit_en": "Rs 2 lakh life cover for Rs 436 a year.",
+      "rules_summary": "Simplified for the demo: age 18–50; has a bank account.",
+      "source": "https://jansuraksha.gov.in (verify on myscheme.gov.in)",
+      "fields": [
+        {"name": "full_name", "label_hi": "पूरा नाम", "required": true, "type": "text"},
+        {"name": "age", "label_hi": "उम्र", "required": true, "type": "int", "min": 18, "max": 50},
+        {"name": "gender", "label_hi": "लिंग", "required": true, "type": "choice", "choices": ["male", "female", "other"]},
+        {"name": "nominee_name", "label_hi": "नॉमिनी का नाम", "required": true, "type": "text"},
+        {"name": "nominee_relation", "label_hi": "नॉमिनी से रिश्ता", "required": true, "type": "text"},
+        {"name": "id_last4", "label_hi": "पहचान पत्र के आख़िरी 4 अंक", "required": true, "type": "last4"}
+      ]
+    }
+  ]
+}
